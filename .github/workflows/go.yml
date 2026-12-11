@@ -1,0 +1,35 @@
+# Reusable Go checks. Call from a repo with:
+#   uses: Marcher-Labs/.github/.github/workflows/go.yml@main
+name: go
+
+on:
+  workflow_call:
+    inputs:
+      working-directory:
+        description: Folder that holds go.mod or go.work
+        type: string
+        default: "."
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+          cache: true
+      - name: Format
+        run: |
+          unformatted=$(gofmt -l $(git ls-files '*.go'))
+          if [ -n "$unformatted" ]; then echo "Run gofmt on:"; echo "$unformatted"; exit 1; fi
+      - name: Vet
+        run: go vet ./...
+      - name: Test
+        run: go test -race -count=1 ./...

@@ -1,0 +1,35 @@
+# Reusable TypeScript checks. Call from a repo with:
+#   uses: Marcher-Labs/.github/.github/workflows/typescript.yml@main
+# Runs each script only when package.json defines it.
+name: typescript
+
+on:
+  workflow_call:
+    inputs:
+      working-directory:
+        description: Folder that holds package.json
+        type: string
+        default: "."
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+          cache-dependency-path: ${{ inputs.working-directory }}/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run --if-present lint
+      - run: pnpm run --if-present typecheck
+      - run: pnpm run --if-present test
+      - run: pnpm run --if-present build

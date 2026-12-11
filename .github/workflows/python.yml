@@ -1,0 +1,28 @@
+# Reusable Python checks. Call from a repo with:
+#   uses: Marcher-Labs/.github/.github/workflows/python.yml@main
+name: python
+
+on:
+  workflow_call:
+    inputs:
+      working-directory:
+        description: Folder that holds pyproject.toml
+        type: string
+        default: "."
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --all-extras --dev
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pytest
