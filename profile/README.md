@@ -11,6 +11,7 @@ Marcher governs them. The customer writes a constitution. Marcher enforces it in
 - **The constitution.** Rules for every security agent, written by the customer, compiled to code. Not prompts.
 - **The enforcement layer.** Every agent action passes a gate, a sandbox, an egress proxy and a key broker. Nothing reaches the system any other way.
 - **Special forces.** Our own red team, on every pull request or on a schedule. Or connect your own.
+- **The army.** Defensive agents. They write and test a fix for every proven finding. When an attacker trips a decoy, they propose the response, revoke the key or block the address, and act when you approve.
 - **Counterintelligence.** Decoys, honeytokens, and a monitor that watches the agents themselves.
 - **Recovery.** Restore drills that prove the system survives a breach.
 
