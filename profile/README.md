@@ -1,23 +1,28 @@
 # Marcher Labs
 
-**Every security agent on your system, under your law.**
+**Security for agents, run by agents.**
 
-AI made attacks cheap and constant. Companies now run security agents they did not write and cannot fully watch.
+Agents now hold real power. They write and ship code, answer the phone, move money and negotiate terms, yet most security still assumes that whoever uses a system is a person. Because systems recognise an agent only by its key, a thief with that key looks exactly like the agent, and because thousands of agents share one model and one supplier, they also fail together.
 
-Marcher governs them. The customer writes a constitution. Marcher enforces it in code on every security agent: ours, Devin, ARTEX or an in-house team. Marcher attacks the system the way an adversary would, watches for the attacker already inside, and proves the system can recover. The customer owns all of it.
+Marcher gives every agent a security state, run by agents.
 
-## How it works
+## The state
 
-- **The constitution.** Rules for every security agent, written by the customer, compiled to code. Not prompts.
-- **The enforcement layer.** Every agent action passes a gate, a sandbox, an egress proxy and a key broker. Nothing reaches the system any other way.
-- **Special forces.** Our own red team, on every pull request or on a schedule. Or connect your own.
-- **The army.** Defensive agents. They write and test a fix for every proven finding. When an attacker trips a decoy, they propose the response, revoke the key or block the address, and act when you approve.
-- **Counterintelligence.** Decoys, honeytokens, and a monitor that watches the agents themselves.
-- **Recovery.** Restore drills that prove the system survives a breach.
+- **The map.** Connect an agent or a platform, and Marcher maps every agent: its entry points, configuration, dependencies, what it can reach and who granted each power.
+- **Citizenship.** Only the agent can act as itself, so a stolen key alone is not enough.
+- **Borders.** Pages, email and tool output are marked as outside content, so they cannot pass as orders.
+- **Law.** A constitution written by the customer and compiled to code. Limits live outside the agent, where no prompt can change them.
+- **Intelligence.** Each agent has a normal, and Marcher notices when it changes, across the whole fleet.
+- **Forces.** Freeze one agent in seconds and leave the rest running. Every action has an undo step.
+- **Special forces.** We attack the agents first, with permission, before someone else does.
+- **Recovery.** Restore what broke, and keep a record of what each agent was told and what it did.
+- **The alliance.** Members share confirmed warnings, never customer data, so a threat seen by one member is expected by all.
+
+No single part holds all the power: those who watch cannot act, those who act cannot change the law, and the customer can overrule or stop everything.
 
 ## Open source
 
-- [constitution](https://github.com/Marcher-Labs/constitution): an open spec for rules that govern AI security agents.
+- [constitution](https://github.com/Marcher-Labs/constitution): an open spec for rules that govern AI agents, compiled to code.
 
 ## Read the thesis
 
